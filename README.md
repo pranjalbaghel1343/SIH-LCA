@@ -2,9 +2,9 @@
 
 Al-Driven Life Cycle Assessment (LCA) Tool for Advancing Circulanty and Sustainability in Metallurgy and Mining
 team members :
-saurabh jhadhav
-lakshuki
-siddhi
-ness
-pranjal
-ankur
+SAURABH JADHAV
+LAKSHUKI HATWAR
+SIDDHI DHOKE
+NESS DUBEY
+PRANJAL BAGHEL
+ANKUR YADAV

@@ -1,0 +1,24 @@
+{
+	"folders": [
+		{
+			"path": "../DSA"
+		},
+		{
+			"path": "../../Drowsiness"
+		},
+		{
+			"path": "../Cpp"
+		},
+		{
+			"path": "../JS"
+		},
+		{
+			"path": "../Py"
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"iostream": "cpp"
+		}
+	}
+}
