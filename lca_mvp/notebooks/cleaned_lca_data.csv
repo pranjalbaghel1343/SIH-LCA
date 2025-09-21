@@ -1,0 +1,55 @@
+material,route,product_category,energy_MJ_per_t,CO2_kg_per_t,water_m3_per_t,net_scrap_content_pct,region,stage,source,mci_proxy
+Steel,BOF,Steel Sections,0.41923076923076924,0.0723404255319149,0.46153846153846156,0.5894736842105263,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.56
+Steel,BOF,Steel Sections,0.41923076923076924,0.0723404255319149,0.46153846153846156,0.5894736842105263,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.56
+Steel,EAF,Hot-rolled Coil,0.2846153846153846,0.01702127659574469,0.23076923076923078,0.9473684210526315,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.9
+Steel,EAF,Hot-rolled Coil,0.2846153846153846,0.01702127659574469,0.23076923076923078,0.9473684210526315,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.9
+Steel,EAF,Crude Steel,0.3076923076923077,0.07021276595744681,0.23076923076923078,0.7368421052631579,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.7
+Steel,EAF,Crude Steel,0.3076923076923077,0.07021276595744681,0.23076923076923078,0.7368421052631579,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.7
+Steel,BOF,Hot-dip galvanized coil,0.44230769230769235,0.07801418439716314,0.5384615384615384,0.5263157894736842,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.5
+Steel,BOF,Hot-dip galvanized coil,0.44230769230769235,0.07801418439716314,0.5384615384615384,0.5263157894736842,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.5
+Steel,EAF,Wire rod,0.3076923076923077,0.021276595744680854,0.3076923076923077,0.8947368421052632,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.85
+Steel,EAF,Wire rod,0.3076923076923077,0.021276595744680854,0.3076923076923077,0.8947368421052632,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.85
+Steel,BOF,Cold-rolled Coil,0.40384615384615385,0.060283687943262415,0.3846153846153847,0.631578947368421,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.6
+Steel,BOF,Cold-rolled Coil,0.40384615384615385,0.060283687943262415,0.3846153846153847,0.631578947368421,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.6
+Steel,EAF,Rebar,0.3269230769230769,0.028368794326241134,0.23076923076923078,0.7894736842105263,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.75
+Steel,EAF,Rebar,0.3269230769230769,0.028368794326241134,0.23076923076923078,0.7894736842105263,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.75
+Steel,BOF,Plates,0.4230769230769231,0.07446808510638299,0.46153846153846156,0.5789473684210527,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.55
+Steel,BOF,Plates,0.4230769230769231,0.07446808510638299,0.46153846153846156,0.5789473684210527,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.55
+Steel,BOF,Tinplate,0.4326923076923077,0.07659574468085108,0.5384615384615384,0.5473684210526316,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.52
+Steel,BOF,Tinplate,0.4326923076923077,0.07659574468085108,0.5384615384615384,0.5473684210526316,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.52
+Steel,BOF,Heavy sections,0.4134615384615385,0.07092198581560284,0.3846153846153847,0.6842105263157895,Global,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.65
+Steel,BOF,Heavy sections,0.4134615384615385,0.07092198581560284,0.3846153846153847,0.6842105263157895,Europe,Cradle-to-gate,Worldsteel LCA Study Report (2021),0.65
+Aluminum,Primary,Unwrought Primary,0.0,0.9659574468085106,1.0,0.0,Europe,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.0
+Aluminum,Primary,Unwrought Primary,0.0,0.9659574468085106,1.0,0.0,USA,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.0
+Aluminum,Secondary,Unwrought Secondary,0.0,0.11063829787234043,0.07692307692307693,1.0,Europe,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.95
+Aluminum,Secondary,Unwrought Secondary,0.0,0.11063829787234043,0.07692307692307693,1.0,USA,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.95
+Aluminum,Mixed,Extruded products,0.0,0.7872340425531915,0.3076923076923077,0.631578947368421,Europe,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.6
+Aluminum,Mixed,Extruded products,0.0,0.7872340425531915,0.3076923076923077,0.631578947368421,USA,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.6
+Aluminum,Mixed,Rolled products,0.0,0.6808510638297872,0.23076923076923078,0.6842105263157895,Europe,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.65
+Aluminum,Mixed,Rolled products,0.0,0.6808510638297872,0.23076923076923078,0.6842105263157895,USA,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.65
+Aluminum,Mixed,Casting,0.0,1.0,0.3846153846153847,0.5263157894736842,Europe,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.5
+Aluminum,Mixed,Casting,0.0,1.0,0.3846153846153847,0.5263157894736842,USA,Cradle-to-gate,"USITC Report (2025), European Aluminium Association",0.5
+Copper,Primary,Refined Copper Primary,0.9615384615384616,0.20567375886524825,0.6153846153846154,0.0,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Refined Copper Primary,0.9615384615384616,0.20567375886524825,0.6153846153846154,0.0,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Refined Copper Primary,0.9615384615384616,0.20567375886524825,0.6153846153846154,0.0,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Refined Copper Primary,0.9615384615384616,0.20567375886524825,0.6153846153846154,0.0,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Secondary,Refined Copper Secondary,0.23076923076923078,0.0,0.0,0.8947368421052632,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.85
+Copper,Secondary,Refined Copper Secondary,0.23076923076923078,0.0,0.0,0.8947368421052632,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.85
+Copper,Secondary,Refined Copper Secondary,0.23076923076923078,0.0,0.0,0.8947368421052632,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.85
+Copper,Secondary,Refined Copper Secondary,0.23076923076923078,0.0,0.0,0.8947368421052632,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.85
+Copper,Primary,Copper Wire Primary,1.0,0.21985815602836883,0.7692307692307693,0.0,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Wire Primary,1.0,0.21985815602836883,0.7692307692307693,0.0,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Wire Primary,1.0,0.21985815602836883,0.7692307692307693,0.0,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Wire Primary,1.0,0.21985815602836883,0.7692307692307693,0.0,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Secondary,Copper Wire Secondary,0.2403846153846154,0.003546099290780147,0.0,0.9473684210526315,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.9
+Copper,Secondary,Copper Wire Secondary,0.2403846153846154,0.003546099290780147,0.0,0.9473684210526315,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.9
+Copper,Secondary,Copper Wire Secondary,0.2403846153846154,0.003546099290780147,0.0,0.9473684210526315,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.9
+Copper,Secondary,Copper Wire Secondary,0.2403846153846154,0.003546099290780147,0.0,0.9473684210526315,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.9
+Copper,Primary,Copper Tubes Primary,0.9807692307692308,0.21276595744680854,0.6923076923076924,0.0,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Tubes Primary,0.9807692307692308,0.21276595744680854,0.6923076923076924,0.0,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Tubes Primary,0.9807692307692308,0.21276595744680854,0.6923076923076924,0.0,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Primary,Copper Tubes Primary,0.9807692307692308,0.21276595744680854,0.6923076923076924,0.0,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.0
+Copper,Secondary,Copper Tubes Secondary,0.23653846153846156,0.0014184397163120588,0.0,0.9263157894736842,Global,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.88
+Copper,Secondary,Copper Tubes Secondary,0.23653846153846156,0.0014184397163120588,0.0,0.9263157894736842,Europe,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.88
+Copper,Secondary,Copper Tubes Secondary,0.23653846153846156,0.0014184397163120588,0.0,0.9263157894736842,USA,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.88
+Copper,Secondary,Copper Tubes Secondary,0.23653846153846156,0.0014184397163120588,0.0,0.9263157894736842,Asia,Cradle-to-gate,"Nuss & Eckelman (2014), UNEP Global Metal Flows",0.88

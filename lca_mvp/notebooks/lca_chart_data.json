@@ -1,0 +1,726 @@
+{
+    "energy_vs_co2": [
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Steel Sections",
+            "energy_MJ_per_t": 21800.0,
+            "CO2_kg_per_t": 1920,
+            "water_m3_per_t": 8.0,
+            "net_scrap_content_pct": 56,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Steel Sections",
+            "energy_MJ_per_t": 21800.0,
+            "CO2_kg_per_t": 1920,
+            "water_m3_per_t": 8.0,
+            "net_scrap_content_pct": 56,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Hot-rolled Coil",
+            "energy_MJ_per_t": 14800.0,
+            "CO2_kg_per_t": 1140,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 90,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Hot-rolled Coil",
+            "energy_MJ_per_t": 14800.0,
+            "CO2_kg_per_t": 1140,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 90,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Crude Steel",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 1890,
+            "water_m3_per_t": NaN,
+            "net_scrap_content_pct": 70,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Crude Steel",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 1890,
+            "water_m3_per_t": NaN,
+            "net_scrap_content_pct": 70,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Hot-dip galvanized coil",
+            "energy_MJ_per_t": 23000.0,
+            "CO2_kg_per_t": 2000,
+            "water_m3_per_t": 9.0,
+            "net_scrap_content_pct": 50,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Hot-dip galvanized coil",
+            "energy_MJ_per_t": 23000.0,
+            "CO2_kg_per_t": 2000,
+            "water_m3_per_t": 9.0,
+            "net_scrap_content_pct": 50,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Wire rod",
+            "energy_MJ_per_t": 16000.0,
+            "CO2_kg_per_t": 1200,
+            "water_m3_per_t": 6.0,
+            "net_scrap_content_pct": 85,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Wire rod",
+            "energy_MJ_per_t": 16000.0,
+            "CO2_kg_per_t": 1200,
+            "water_m3_per_t": 6.0,
+            "net_scrap_content_pct": 85,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Cold-rolled Coil",
+            "energy_MJ_per_t": 21000.0,
+            "CO2_kg_per_t": 1750,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 60,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Cold-rolled Coil",
+            "energy_MJ_per_t": 21000.0,
+            "CO2_kg_per_t": 1750,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 60,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Rebar",
+            "energy_MJ_per_t": 17000.0,
+            "CO2_kg_per_t": 1300,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 75,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "product_category": "Rebar",
+            "energy_MJ_per_t": 17000.0,
+            "CO2_kg_per_t": 1300,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 75,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Plates",
+            "energy_MJ_per_t": 22000.0,
+            "CO2_kg_per_t": 1950,
+            "water_m3_per_t": 8.0,
+            "net_scrap_content_pct": 55,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Plates",
+            "energy_MJ_per_t": 22000.0,
+            "CO2_kg_per_t": 1950,
+            "water_m3_per_t": 8.0,
+            "net_scrap_content_pct": 55,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Tinplate",
+            "energy_MJ_per_t": 22500.0,
+            "CO2_kg_per_t": 1980,
+            "water_m3_per_t": 9.0,
+            "net_scrap_content_pct": 52,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Tinplate",
+            "energy_MJ_per_t": 22500.0,
+            "CO2_kg_per_t": 1980,
+            "water_m3_per_t": 9.0,
+            "net_scrap_content_pct": 52,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Heavy sections",
+            "energy_MJ_per_t": 21500.0,
+            "CO2_kg_per_t": 1900,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 65,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "product_category": "Heavy sections",
+            "energy_MJ_per_t": 21500.0,
+            "CO2_kg_per_t": 1900,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 65,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Worldsteel LCA Study Report (2021)"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Primary",
+            "product_category": "Unwrought Primary",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 14520,
+            "water_m3_per_t": 15.0,
+            "net_scrap_content_pct": 0,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Primary",
+            "product_category": "Unwrought Primary",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 14520,
+            "water_m3_per_t": 15.0,
+            "net_scrap_content_pct": 0,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Secondary",
+            "product_category": "Unwrought Secondary",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 2460,
+            "water_m3_per_t": 3.0,
+            "net_scrap_content_pct": 95,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Secondary",
+            "product_category": "Unwrought Secondary",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 2460,
+            "water_m3_per_t": 3.0,
+            "net_scrap_content_pct": 95,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Extruded products",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 12000,
+            "water_m3_per_t": 6.0,
+            "net_scrap_content_pct": 60,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Extruded products",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 12000,
+            "water_m3_per_t": 6.0,
+            "net_scrap_content_pct": 60,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Rolled products",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 10500,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 65,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Rolled products",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 10500,
+            "water_m3_per_t": 5.0,
+            "net_scrap_content_pct": 65,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Casting",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 15000,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 50,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "product_category": "Casting",
+            "energy_MJ_per_t": NaN,
+            "CO2_kg_per_t": 15000,
+            "water_m3_per_t": 7.0,
+            "net_scrap_content_pct": 50,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "USITC Report (2025), European Aluminium Association"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Refined Copper Primary",
+            "energy_MJ_per_t": 50000.0,
+            "CO2_kg_per_t": 3800,
+            "water_m3_per_t": 10.0,
+            "net_scrap_content_pct": 0,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Refined Copper Primary",
+            "energy_MJ_per_t": 50000.0,
+            "CO2_kg_per_t": 3800,
+            "water_m3_per_t": 10.0,
+            "net_scrap_content_pct": 0,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Refined Copper Primary",
+            "energy_MJ_per_t": 50000.0,
+            "CO2_kg_per_t": 3800,
+            "water_m3_per_t": 10.0,
+            "net_scrap_content_pct": 0,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Refined Copper Primary",
+            "energy_MJ_per_t": 50000.0,
+            "CO2_kg_per_t": 3800,
+            "water_m3_per_t": 10.0,
+            "net_scrap_content_pct": 0,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Refined Copper Secondary",
+            "energy_MJ_per_t": 12000.0,
+            "CO2_kg_per_t": 900,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 85,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Refined Copper Secondary",
+            "energy_MJ_per_t": 12000.0,
+            "CO2_kg_per_t": 900,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 85,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Refined Copper Secondary",
+            "energy_MJ_per_t": 12000.0,
+            "CO2_kg_per_t": 900,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 85,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Refined Copper Secondary",
+            "energy_MJ_per_t": 12000.0,
+            "CO2_kg_per_t": 900,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 85,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Wire Primary",
+            "energy_MJ_per_t": 52000.0,
+            "CO2_kg_per_t": 4000,
+            "water_m3_per_t": 12.0,
+            "net_scrap_content_pct": 0,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Wire Primary",
+            "energy_MJ_per_t": 52000.0,
+            "CO2_kg_per_t": 4000,
+            "water_m3_per_t": 12.0,
+            "net_scrap_content_pct": 0,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Wire Primary",
+            "energy_MJ_per_t": 52000.0,
+            "CO2_kg_per_t": 4000,
+            "water_m3_per_t": 12.0,
+            "net_scrap_content_pct": 0,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Wire Primary",
+            "energy_MJ_per_t": 52000.0,
+            "CO2_kg_per_t": 4000,
+            "water_m3_per_t": 12.0,
+            "net_scrap_content_pct": 0,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Wire Secondary",
+            "energy_MJ_per_t": 12500.0,
+            "CO2_kg_per_t": 950,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 90,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Wire Secondary",
+            "energy_MJ_per_t": 12500.0,
+            "CO2_kg_per_t": 950,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 90,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Wire Secondary",
+            "energy_MJ_per_t": 12500.0,
+            "CO2_kg_per_t": 950,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 90,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Wire Secondary",
+            "energy_MJ_per_t": 12500.0,
+            "CO2_kg_per_t": 950,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 90,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Tubes Primary",
+            "energy_MJ_per_t": 51000.0,
+            "CO2_kg_per_t": 3900,
+            "water_m3_per_t": 11.0,
+            "net_scrap_content_pct": 0,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Tubes Primary",
+            "energy_MJ_per_t": 51000.0,
+            "CO2_kg_per_t": 3900,
+            "water_m3_per_t": 11.0,
+            "net_scrap_content_pct": 0,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Tubes Primary",
+            "energy_MJ_per_t": 51000.0,
+            "CO2_kg_per_t": 3900,
+            "water_m3_per_t": 11.0,
+            "net_scrap_content_pct": 0,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "product_category": "Copper Tubes Primary",
+            "energy_MJ_per_t": 51000.0,
+            "CO2_kg_per_t": 3900,
+            "water_m3_per_t": 11.0,
+            "net_scrap_content_pct": 0,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Tubes Secondary",
+            "energy_MJ_per_t": 12300.0,
+            "CO2_kg_per_t": 920,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 88,
+            "region": "Global",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Tubes Secondary",
+            "energy_MJ_per_t": 12300.0,
+            "CO2_kg_per_t": 920,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 88,
+            "region": "Europe",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Tubes Secondary",
+            "energy_MJ_per_t": 12300.0,
+            "CO2_kg_per_t": 920,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 88,
+            "region": "USA",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "product_category": "Copper Tubes Secondary",
+            "energy_MJ_per_t": 12300.0,
+            "CO2_kg_per_t": 920,
+            "water_m3_per_t": 2.0,
+            "net_scrap_content_pct": 88,
+            "region": "Asia",
+            "stage": "Cradle-to-gate",
+            "source": "Nuss & Eckelman (2014), UNEP Global Metal Flows"
+        }
+    ],
+    "scrap_by_material_route": [
+        {
+            "material": "Aluminum",
+            "route": "Secondary",
+            "net_scrap_content_pct": 95.0
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "net_scrap_content_pct": 87.66666666666667
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "net_scrap_content_pct": 80.0
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "net_scrap_content_pct": 58.333333333333336
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "net_scrap_content_pct": 56.333333333333336
+        },
+        {
+            "material": "Aluminum",
+            "route": "Primary",
+            "net_scrap_content_pct": 0.0
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "net_scrap_content_pct": 0.0
+        }
+    ],
+    "mci_by_material_route": [
+        {
+            "material": "Aluminum",
+            "route": "Secondary",
+            "mci_proxy": 0.95
+        },
+        {
+            "material": "Copper",
+            "route": "Secondary",
+            "mci_proxy": 0.8766666666666666
+        },
+        {
+            "material": "Steel",
+            "route": "EAF",
+            "mci_proxy": 0.8
+        },
+        {
+            "material": "Aluminum",
+            "route": "Mixed",
+            "mci_proxy": 0.5833333333333334
+        },
+        {
+            "material": "Steel",
+            "route": "BOF",
+            "mci_proxy": 0.5633333333333334
+        },
+        {
+            "material": "Aluminum",
+            "route": "Primary",
+            "mci_proxy": 0.0
+        },
+        {
+            "material": "Copper",
+            "route": "Primary",
+            "mci_proxy": 0.0
+        }
+    ]
+}
