@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import useLcaData from '../hooks/useLcaData';
 import Select from '../components/ui/Select';
+import Input from '../components/ui/input';
 import Card from '../components/ui/Card';
 import ImpactBarChart from '../components/charts/ImpactBarChart';
 import MaterialPieChart from '../components/charts/MaterialPieChart';
@@ -41,9 +42,11 @@ const LCADashboardPage = () => {
                 <h2 className="text-xl font-semibold mb-4">Select Material and Process</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <Select label="Material" options={uniqueValues('material')} value={selection.material} onChange={e => handleSelectionChange('material', e.target.value)} />
-                    <Select label="Product Category" options={uniqueValues('product_category')} value={selection.product_category} onChange={e => handleSelectionChange('product_category', e.target.value)} />
+                    <Select label="Stage" options={uniqueValues('stage')} value={selection.stage} onChange={e => handleSelectionChange('stage', e.target.value)} />
                     <Select label="Route" options={uniqueValues('route')} value={selection.route} onChange={e => handleSelectionChange('route', e.target.value)} />
                     <Select label="Region" options={uniqueValues('region')} value={selection.region} onChange={e => handleSelectionChange('region', e.target.value)} />
+                    <Input label="Net Scrap Content (%)" type="number" value={selection.net_scrap_content_pct} onChange={e => handleSelectionChange('net_scrap_content_pct', e.target.value)} />
+
                 </div>
             </Card>
 
