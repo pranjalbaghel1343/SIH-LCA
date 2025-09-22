@@ -33,7 +33,7 @@ def safe_load(name):
         return DummyModel()
 
 co2_model = safe_load("co2_prediction_model.joblib")
-energy_model = safe_load("energy_prediction_model.joblib")
+energy_model = safe_load("final_energy_model.pkl")
 water_model = safe_load("water_prediction_model.joblib")
 
 # ---------------------------
