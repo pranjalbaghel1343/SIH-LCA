@@ -6,7 +6,7 @@ import pandas as pd
 MODEL_DIR = os.path.join("src", "models")
 
 # ---------------------------
-# Load Encoder
+# Load Encoder + Feature Names
 # ---------------------------
 try:
     encoder = joblib.load(os.path.join(MODEL_DIR, "categorical_encoder.pkl"))
@@ -14,6 +14,13 @@ try:
 except Exception as e:
     print("⚠️ Could not load encoder:", e)
     encoder = None
+
+try:
+    feature_names = joblib.load(os.path.join(MODEL_DIR, "model_features.pkl"))
+    print("✅ Loaded model feature names")
+except Exception as e:
+    print("⚠️ Could not load feature names:", e)
+    feature_names = None
 
 # ---------------------------
 # Load Models
@@ -32,9 +39,9 @@ def safe_load(name):
                 return [0]
         return DummyModel()
 
-co2_model = safe_load("co2_prediction_model.joblib")
+co2_model = safe_load("final_co2.pkl")
 energy_model = safe_load("final_energy_model.pkl")
-water_model = safe_load("water_prediction_model.joblib")
+water_model = safe_load("final_water_model.pkl")
 
 # ---------------------------
 # Prediction Function
@@ -60,6 +67,11 @@ def predict_all(features: dict):
 
         # Combine
         X = np.hstack([X_cat, X_num])
+
+        # Align to training feature names if available
+        if feature_names is not None:
+            df_X = pd.DataFrame(X, columns=list(feature_names))
+            X = df_X.values
 
         results = {}
         for name, model in {
