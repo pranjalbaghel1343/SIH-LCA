@@ -11,3 +11,4 @@ class CalculateResponse(BaseModel):
     energy: float
     co2: float
     water: float
+
