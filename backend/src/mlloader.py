@@ -4,9 +4,9 @@
 import joblib
 
 try:
-    co2_model = joblib.load("------")
-    energy_model = joblib.load("----")
-    water_model = joblib.load("------")
+    co2_model = joblib.load("models/co2_prediction_model.joblib")
+    energy_model = joblib.load("models/energy_prediction_model.joblib")
+    water_model = joblib.load("models/water_prediction_model.joblib")
 except Exception as e:
     print("Warning: Could not load one or more models.", e)
 
