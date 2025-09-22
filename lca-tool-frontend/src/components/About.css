@@ -1,0 +1,43 @@
+.about-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    line-height: 1.7;
+}
+
+.about-container h2, .about-container h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.about-container h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.about-container h3 {
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+}
+
+.tech-stack-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.tech-stack-list li {
+    background: #f8f9fa;
+    padding: 0.8rem;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+}
+
+.tech-stack-list strong {
+    color: #3498db;
+}
