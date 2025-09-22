@@ -1,10 +1,11 @@
-<<<<<<< HEAD
+# <<<<<<< HEAD
 #put ml model.....pkl file in this
 
-=======
->>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
+# =======
+# >>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
 import joblib
 import os
+
 
 # ---------------------------
 # 🔑 Encoding Maps
@@ -35,8 +36,8 @@ def safe_load(model_name):
                 return [0]
         return DummyModel()
 
-<<<<<<< HEAD
-=======
+# <<<<<<< HEAD
+# =======
 
 # Load models
 co2_model = safe_load("co2_prediction_model.joblib")
@@ -46,14 +47,14 @@ water_model = safe_load("water_prediction_model.joblib")
 # ---------------------------
 # 🔑 Prediction Function
 # ---------------------------
->>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
+# >>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
 def predict_all(features: dict):
     """
     features = {material, route, region, scrap_pct, throughput}
     Converts to ML-ready input vector, predicts with 3 models.
     """
 
-    try:
+        try:
         # Build feature vector
         X = [[
             MATERIAL_MAP.get(features.get("material"), -1),
@@ -76,12 +77,11 @@ def predict_all(features: dict):
             co2 = float(co2_model.predict(X)[0])
             water = float(water_model.predict(X)[0])
 
-<<<<<<< HEAD
+# <<<<<<< HEAD
     return {"energy": energy, "co2": co2, "water": water}
-=======
-        return {"energy": energy, "co2": co2, "water": water}
+# =======
+    return {"energy": energy, "co2": co2, "water": water}
 
     except Exception as e:
         print("❌ Prediction error:", e)
         return {"energy": 0, "co2": 0, "water": 0}
->>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
