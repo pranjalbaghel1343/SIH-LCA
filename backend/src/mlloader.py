@@ -1,6 +1,5 @@
 #put ml model.....pkl file in this
 
-
 import joblib
 
 try:
@@ -9,7 +8,6 @@ try:
     water_model = joblib.load("models/water_prediction_model.joblib")
 except Exception as e:
     print("Warning: Could not load one or more models.", e)
-
 
 def predict_all(features: dict):
     """
