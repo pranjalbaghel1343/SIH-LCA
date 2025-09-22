@@ -1,27 +1,8 @@
-# <<<<<<< HEAD
-#put ml model.....pkl file in this
-
-# =======
-# >>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
 import joblib
 import os
 import numpy as np
 import pandas as pd
 
-<<<<<<< HEAD
-=======
-
-# ---------------------------
-# 🔑 Encoding Maps
-# ---------------------------
-MATERIAL_MAP = {"Steel": 0, "Aluminum": 1, "Copper": 2}
-ROUTE_MAP = {"BOF": 0, "EAF": 1, "Primary": 2, "Secondary": 3, "Mixed": 4}
-REGION_MAP = {"Global": 0, "Europe": 1, "USA": 2, "Asia": 3}
-
-# ---------------------------
-# 🔑 Model Loader
-# ---------------------------
->>>>>>> 88eb933dce9240adf00dc66090f63c46d0e7520f
 MODEL_DIR = os.path.join("src", "models")
 
 # ---------------------------
@@ -45,20 +26,12 @@ def safe_load(name):
         return model
     except Exception as e:
         print(f"⚠️ Could not load {name}: {e}")
-        return None
 
-<<<<<<< HEAD
-=======
         class DummyModel:
             def predict(self, X):
                 return [0]
         return DummyModel()
 
-# <<<<<<< HEAD
-# =======
-
-# Load models
->>>>>>> 88eb933dce9240adf00dc66090f63c46d0e7520f
 co2_model = safe_load("co2_prediction_model.joblib")
 energy_model = safe_load("energy_prediction_model.joblib")
 water_model = safe_load("water_prediction_model.joblib")
@@ -66,58 +39,56 @@ water_model = safe_load("water_prediction_model.joblib")
 # ---------------------------
 # Prediction Function
 # ---------------------------
-# >>>>>>> c95bbd2bc195a5abe0b9b5c4792f2312b478f8c4
 def predict_all(features: dict):
-<<<<<<< HEAD
     try:
+        # Input DataFrame for encoder
         df = pd.DataFrame([{
             "material": features.get("material"),
             "route": features.get("route"),
             "region": features.get("region"),
             "stage": features.get("stage", "Cradle-to-gate")
         }])
-=======
-    """
-    features = {material, route, region, scrap_pct, throughput}
-    Converts to ML-ready input vector, predicts with 3 models.
-    """
 
-        try:
-        # Build feature vector
-        X = [[
-            MATERIAL_MAP.get(features.get("material"), -1),
-            ROUTE_MAP.get(features.get("route"), -1),
-            REGION_MAP.get(features.get("region"), -1),
-            features.get("scrap_pct", 50),
-            features.get("throughput", 1)
-        ]]
->>>>>>> 88eb933dce9240adf00dc66090f63c46d0e7520f
-
-        X_cat = encoder.transform(df)
-        if hasattr(X_cat, "toarray"):
+        # Encode categorical
+        X_cat = encoder.transform(df) if encoder else np.zeros((1, 0))
+        if hasattr(X_cat, "toarray"):  # sparse → dense
             X_cat = X_cat.toarray()
 
+        # Numeric features
         X_num = np.array([[features.get("scrap_pct", 50),
                            features.get("throughput", 1)]])
 
+        # Combine
         X = np.hstack([X_cat, X_num])
 
-        # ✅ Fix shape mismatch: pad with zeros if needed
-        expected_features = 28
-        if X.shape[1] < expected_features:
-            padding = np.zeros((X.shape[0], expected_features - X.shape[1]))
-            X = np.hstack([X, padding])
+        results = {}
+        for name, model in {
+            "energy": energy_model,
+            "co2": co2_model,
+            "water": water_model
+        }.items():
+            try:
+                expected = getattr(model, "n_features_in_", X.shape[1])
+                X_adj = X
 
-        print("DEBUG: X shape =", X.shape)
+                # Pad or trim
+                if X_adj.shape[1] < expected:
+                    padding = np.zeros((X_adj.shape[0], expected - X_adj.shape[1]))
+                    X_adj = np.hstack([X_adj, padding])
+                elif X_adj.shape[1] > expected:
+                    X_adj = X_adj[:, :expected]
 
-        energy = float(energy_model.predict(X)[0]) if energy_model else 0
-        co2 = float(co2_model.predict(X)[0]) if co2_model else 0
-        water = float(water_model.predict(X)[0]) if water_model else 0
+                results[name] = float(model.predict(X_adj)[0])
+            except Exception as e:
+                print(f"❌ {name} prediction failed:", e)
+                results[name] = 0
 
-# <<<<<<< HEAD
-    return {"energy": energy, "co2": co2, "water": water}
-# =======
-    return {"energy": energy, "co2": co2, "water": water}
+        print("DEBUG shapes:",
+              "energy→", getattr(energy_model, "n_features_in_", None),
+              "co2→", getattr(co2_model, "n_features_in_", None),
+              "water→", getattr(water_model, "n_features_in_", None))
+
+        return results
 
     except Exception as e:
         print("❌ Prediction error:", e)
