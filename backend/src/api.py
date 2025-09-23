@@ -4,9 +4,9 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 import joblib
 import os
-from fastapi.responses import FileResponse # Import FileResponse
+import pandas as pd # Make sure pandas is imported
+from fastapi.responses import FileResponse
 
-# Import the new report generator function
 from .report_generator import generate_lca_report
 from .mlloader import predict_all
 
@@ -14,9 +14,25 @@ router = APIRouter()
 
 MODEL_DIR = os.path.join("src", "models")
 
-# ---------------------------
-# Existing Calculate route
-# ---------------------------
+# -------------------------------------------------------------------
+# 🔹 CORRECTED PATH: Pointing to your material.csv file
+# -------------------------------------------------------------------
+# The server runs from the 'backend/' directory, so the path is relative to that.
+DATA_FILE_PATH = os.path.join("src", "material.csv") 
+
+try:
+    raw_data_df = pd.read_csv(DATA_FILE_PATH)
+    print(f"✅ Loaded data from '{DATA_FILE_PATH}' for report generation.")
+except FileNotFoundError:
+    print(f"❌ WARNING: '{DATA_FILE_PATH}' not found. Report features will be limited.")
+    raw_data_df = pd.DataFrame()
+
+
+# (The rest of your api.py file remains exactly the same)
+# ...
+
+
+# --- Pydantic Models ---
 class CalculateRequest(BaseModel):
     material: str
     route: str
@@ -30,19 +46,17 @@ class CalculateResponse(BaseModel):
     co2: float
     water: float
 
+# --- API Endpoints ---
+
 @router.post("/api/calculate", response_model=CalculateResponse)
 def calculate(req: CalculateRequest):
     return predict_all(req.dict())
 
-# ---------------------------
-# Existing Options route
-# ---------------------------
 @router.get("/api/options")
 def get_options():
     try:
         encoder = joblib.load(os.path.join(MODEL_DIR, "categorical_encoder.pkl"))
         feature_names = encoder.feature_names_in_.tolist()
-        
         categories = {}
         if hasattr(encoder, "categories_"):
             for i, cat_list in enumerate(encoder.categories_):
@@ -51,22 +65,15 @@ def get_options():
     except Exception as e:
         return {"error": str(e)}
 
-
-# ---------------------------------------------
-# 🔹 New Endpoint for PDF Report Generation
-# ---------------------------------------------
 @router.post("/api/generate-report")
 def get_report(req: CalculateRequest):
     """
-    This endpoint takes user selections, runs a fresh prediction,
-    generates a PDF report, and returns it as a file.
+    This endpoint runs predictions and generates the enhanced PDF report.
     """
-    # 1. Run a fresh prediction using your existing logic
     predictions = predict_all(req.dict())
-    
-    # 2. Call the report generator function
     user_inputs = req.dict()
-    pdf_path = generate_lca_report(user_inputs, predictions)
     
-    # 3. Return the generated file to the user for download
-    return FileResponse(pdf_path, media_type='application/pdf', filename="LCA_Report.pdf")
+    # --- 🔹 THE FIX: Pass the 'raw_data_df' to the function call ---
+    pdf_path = generate_lca_report(user_inputs, predictions, raw_data_df)
+    
+    return FileResponse(pdf_path, media_type='application/pdf', filename="LCA_Report_Enhanced.pdf")
