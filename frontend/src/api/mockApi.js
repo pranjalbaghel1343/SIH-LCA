@@ -2,14 +2,25 @@
 // In a real application, you would replace this with actual API calls to your FastAPI/Flask backend.
 
 const MOCK_DATA = [
-    { material: 'Steel', route: 'Primary', product_category: 'Slab', energy_MJ_per_t: 20000, CO2_kg_per_t: 1800, water_m3_per_t: 3.0, net_scrap_content_pct: 5, region: 'EU', stage: 'Cradle-to-Gate' },
-    { material: 'Steel', route: 'Secondary', product_category: 'Slab', energy_MJ_per_t: 5000, CO2_kg_per_t: 400, water_m3_per_t: 1.0, net_scrap_content_pct: 90, region: 'EU', stage: 'Cradle-to-Gate' },
-    { material: 'Steel', route: 'Primary', product_category: 'Billet', energy_MJ_per_t: 21000, CO2_kg_per_t: 1900, water_m3_per_t: 3.2, net_scrap_content_pct: 4, region: 'Asia', stage: 'Cradle-to-Gate' },
-    { material: 'Aluminum', route: 'Primary', product_category: 'Ingot', energy_MJ_per_t: 150000, CO2_kg_per_t: 12000, water_m3_per_t: 20.0, net_scrap_content_pct: 0, region: 'Global', stage: 'Cradle-to-Gate' },
-    { material: 'Aluminum', route: 'Secondary', product_category: 'Ingot', energy_MJ_per_t: 7500, CO2_kg_per_t: 600, water_m3_per_t: 1.5, net_scrap_content_pct: 95, region: 'Global', stage: 'Cradle-to-Gate' },
-    { material: 'Copper', route: 'Primary', product_category: 'Cathode', energy_MJ_per_t: 35000, CO2_kg_per_t: 2500, water_m3_per_t: 10.0, net_scrap_content_pct: null, region: 'SA', stage: 'Cradle-to-Gate' },
-    { material: 'Copper', route: 'Secondary', product_category: 'Cathode', energy_MJ_per_t: 8000, CO2_kg_per_t: 700, water_m3_per_t: 2.0, net_scrap_content_pct: 85, region: 'SA', stage: 'Cradle-to-Gate' },
+  { material: 'Steel', route: 'BOF', product_category: 'Steel Sections', energy_MJ_per_t: 21800, CO2_kg_per_t: 1920, water_m3_per_t: 8, net_scrap_content_pct: 56, region: 'Global', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'BOF', product_category: 'Steel Sections', energy_MJ_per_t: 21800, CO2_kg_per_t: 1920, water_m3_per_t: 8, net_scrap_content_pct: 56, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'EAF', product_category: 'Hot-rolled Coil', energy_MJ_per_t: 14800, CO2_kg_per_t: 1140, water_m3_per_t: 5, net_scrap_content_pct: 90, region: 'Global', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'EAF', product_category: 'Hot-rolled Coil', energy_MJ_per_t: 14800, CO2_kg_per_t: 1140, water_m3_per_t: 5, net_scrap_content_pct: 90, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'EAF', product_category: 'Crude Steel', energy_MJ_per_t: null, CO2_kg_per_t: 1890, water_m3_per_t: null, net_scrap_content_pct: 70, region: 'Global', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'EAF', product_category: 'Crude Steel', energy_MJ_per_t: null, CO2_kg_per_t: 1890, water_m3_per_t: null, net_scrap_content_pct: 70, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'BOF', product_category: 'Hot-dip galvanized coil', energy_MJ_per_t: 23000, CO2_kg_per_t: 2000, water_m3_per_t: 9, net_scrap_content_pct: 50, region: 'Global', stage: 'Cradle-to-gate' },
+  { material: 'Steel', route: 'BOF', product_category: 'Hot-dip galvanized coil', energy_MJ_per_t: 23000, CO2_kg_per_t: 2000, water_m3_per_t: 9, net_scrap_content_pct: 50, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Aluminum', route: 'Primary', product_category: 'Unwrought Primary', energy_MJ_per_t: null, CO2_kg_per_t: 14520, water_m3_per_t: 15, net_scrap_content_pct: 0, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Aluminum', route: 'Secondary', product_category: 'Unwrought Secondary', energy_MJ_per_t: null, CO2_kg_per_t: 2460, water_m3_per_t: 3, net_scrap_content_pct: 95, region: 'USA', stage: 'Cradle-to-gate' },
+  { material: 'Aluminum', route: 'Mixed', product_category: 'Extruded products', energy_MJ_per_t: null, CO2_kg_per_t: 12000, water_m3_per_t: 6, net_scrap_content_pct: 60, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Primary', product_category: 'Refined Copper Primary', energy_MJ_per_t: 50000, CO2_kg_per_t: 3800, water_m3_per_t: 10, net_scrap_content_pct: 0, region: 'Global', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Secondary', product_category: 'Refined Copper Secondary', energy_MJ_per_t: 12000, CO2_kg_per_t: 900, water_m3_per_t: 2, net_scrap_content_pct: 85, region: 'Asia', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Primary', product_category: 'Copper Wire Primary', energy_MJ_per_t: 52000, CO2_kg_per_t: 4000, water_m3_per_t: 12, net_scrap_content_pct: 0, region: 'USA', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Secondary', product_category: 'Copper Wire Secondary', energy_MJ_per_t: 12500, CO2_kg_per_t: 950, water_m3_per_t: 2, net_scrap_content_pct: 90, region: 'Europe', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Primary', product_category: 'Copper Tubes Primary', energy_MJ_per_t: 51000, CO2_kg_per_t: 3900, water_m3_per_t: 11, net_scrap_content_pct: 0, region: 'Asia', stage: 'Cradle-to-gate' },
+  { material: 'Copper', route: 'Secondary', product_category: 'Copper Tubes Secondary', energy_MJ_per_t: 12300, CO2_kg_per_t: 920, water_m3_per_t: 2, net_scrap_content_pct: 88, region: 'Global', stage: 'Cradle-to-gate' },
 ];
+
 
 
 // Simulate fetching the entire dataset
