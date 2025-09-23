@@ -37,6 +37,7 @@ def safe_load(name):
         class DummyModel:
             def predict(self, X):
                 return [0]
+
         return DummyModel()
 
 co2_model = safe_load("final_co2.pkl")
@@ -48,7 +49,7 @@ water_model = safe_load("final_water_model.pkl")
 # ---------------------------
 def predict_all(features: dict):
     try:
-        # Input DataFrame for encoder
+        # Input DF for encoder
         df = pd.DataFrame([{
             "material": features.get("material"),
             "route": features.get("route"),
@@ -58,20 +59,15 @@ def predict_all(features: dict):
 
         # Encode categorical
         X_cat = encoder.transform(df) if encoder else np.zeros((1, 0))
-        if hasattr(X_cat, "toarray"):  # sparse → dense
+        if hasattr(X_cat, "toarray"):
             X_cat = X_cat.toarray()
 
-        # Numeric features
-        X_num = np.array([[features.get("scrap_pct", 50),
-                           features.get("throughput", 1)]])
+        # Numeric
+        X_num = np.array([[features.get("scrap_pct", 50)]])  # ✅ only scrap_pct
+        # ⚠️ throughput is NOT in training features
 
         # Combine
-        X = np.hstack([X_cat, X_num])
-
-        # Align to training feature names if available
-        if feature_names is not None:
-            df_X = pd.DataFrame(X, columns=list(feature_names))
-            X = df_X.values
+        X_full = np.hstack([X_num, X_cat])
 
         results = {}
         for name, model in {
@@ -80,25 +76,29 @@ def predict_all(features: dict):
             "water": water_model
         }.items():
             try:
-                expected = getattr(model, "n_features_in_", X.shape[1])
-                X_adj = X
+                # Build DataFrame aligned to this model’s feature names
+                expected_features = model.feature_names_in_
+                df_X = pd.DataFrame(0, index=[0], columns=expected_features)
 
-                # Pad or trim
-                if X_adj.shape[1] < expected:
-                    padding = np.zeros((X_adj.shape[0], expected - X_adj.shape[1]))
-                    X_adj = np.hstack([X_adj, padding])
-                elif X_adj.shape[1] > expected:
-                    X_adj = X_adj[:, :expected]
+                # Fill available values
+                for col in expected_features:
+                    if col == "net_scrap_content_pct":
+                        df_X[col] = features.get("scrap_pct", 50)
+                    elif col.startswith("material_"):
+                        df_X[col] = 1 if col == f"material_{features.get('material')}" else 0
+                    elif col.startswith("route_"):
+                        df_X[col] = 1 if col == f"route_{features.get('route')}" else 0
+                    elif col.startswith("region_"):
+                        df_X[col] = 1 if col == f"region_{features.get('region')}" else 0
+                    elif col.startswith("stage_"):
+                        df_X[col] = 1 if col == f"stage_{features.get('stage','Cradle-to-gate')}" else 0
 
-                results[name] = float(model.predict(X_adj)[0])
+                # Predict with aligned input
+                results[name] = float(model.predict(df_X.values)[0])
+
             except Exception as e:
                 print(f"❌ {name} prediction failed:", e)
                 results[name] = 0
-
-        print("DEBUG shapes:",
-              "energy→", getattr(energy_model, "n_features_in_", None),
-              "co2→", getattr(co2_model, "n_features_in_", None),
-              "water→", getattr(water_model, "n_features_in_", None))
 
         return results
 
