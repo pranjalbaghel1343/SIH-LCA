@@ -1,160 +1,178 @@
 import React, { useState, useEffect } from "react";
 import Select from "../components/ui/Select";
-import Input from "../components/ui/input";
+import Input from "../components/ui/Input";
 import Card from "../components/ui/Card";
 import ImpactBarChart from "../components/charts/ImpactBarChart";
 import MaterialPieChart from "../components/charts/MaterialPieChart";
 import { Info, Zap, Droplets, Recycle, Leaf } from "lucide-react";
-import usePrediction from "../hooks/usePrediction";
+import useOptions from "../hooks/useOptions"; // import the hook
+import axios from "axios";
+
+const API_BASE = "http://127.0.0.1:8000"; // backend URL
 
 const LCADashboardPage = () => {
+  const { options, loading } = useOptions(); // fetching options
   const [selection, setSelection] = useState({
-    material: "Steel",
-    route: "Primary",
-    region: "EU",
-    stage: "Cradle-to-gate",
-    net_scrap_content_pct: 50,
+    material: "",
+    route: "",
+    region: "",
+    stage: "",
+    scrap_pct: 50,
     throughput: 1,
   });
 
-  const [comparisonMaterials] = useState(["Aluminum", "Copper"]);
+  const [results, setResults] = useState({
+    energy: null,
+    co2: null,
+    water: null,
+  });
 
-  const { loading, results, predict } = usePrediction();
+  const [comparisonMaterials, setComparisonMaterials] = useState([
+    "Aluminum",
+    "Copper",
+  ]);
 
-  // Fetch predictions on load or when selection changes
+  // Fetch predictions when selection changes
   useEffect(() => {
-    predict(selection, "main");
-    comparisonMaterials.forEach((mat) => {
-      predict(
-        {
-          material: mat,
-          route: "Primary",
-          region: "EU",
-          stage: "Cradle-to-gate",
-          net_scrap_content_pct: 50,
-          throughput: 1,
-        },
-        mat
-      );
-    });
+    if (selection.material && selection.route && selection.region && selection.stage) {
+      axios
+        .post(`${API_BASE}/api/calculate`, selection)
+        .then((res) => setResults(res.data))
+        .catch((err) => console.error("❌ Prediction error:", err));
+    }
   }, [selection]);
+
+  // Set default values when options are loaded
+  useEffect(() => {
+    if (!loading && options.material?.length > 0) {
+      setSelection((prev) => ({
+        ...prev,
+        material: options.material[0],  // Set default to first option
+        route: options.route[0],         // Set default to first option
+        region: options.region[0],       // Set default to first option
+        stage: options.stage[0],         // Set default to first option
+      }));
+    }
+  }, [options, loading]);
 
   const handleSelectionChange = (field, value) => {
     setSelection((prev) => ({ ...prev, [field]: value }));
   };
 
-  // Prepare chart data from predictions
+  // Prepare chart data with default values if loading
   const allChartData = [
-    results["main"] || {
-      name: selection.material,
-      energy: 0,
-      co2: 0,
-      water: 0,
-    },
-    ...comparisonMaterials.map(
-      (mat) =>
-        results[mat] || {
-          name: mat,
-          energy: 0,
-          co2: 0,
-          water: 0,
-        }
-    ),
+    { name: selection.material, ...results },
+    ...comparisonMaterials.map((mat) => ({
+      name: mat,
+      energy: Math.random() * 200, // Placeholder, update with real data later
+      co2: Math.random() * 100,
+      water: Math.random() * 50,
+    })),
   ];
 
+  // If still loading, show a loader or message
+  if (loading) {
+    return <div>Loading options...</div>;
+  }
+
   return (
-    <div>
+    <div className="p-6">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">LCA Dashboard</h1>
 
-      {/* 🔹 Input Section */}
-      <Card>
-        <h2 className="text-xl font-semibold mb-4">Select Material and Process</h2>
+      {/* 🔹 Selection Panel */}
+      <Card className="p-4 mb-6">
+        <h2 className="text-xl font-semibold mb-4">
+          Select Material and Process
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Select
             label="Material"
-            options={["Steel", "Aluminum", "Copper"]}
+            options={options.material.map((o) => ({ label: o, value: o }))}
             value={selection.material}
             onChange={(e) => handleSelectionChange("material", e.target.value)}
           />
           <Select
             label="Stage"
-            options={["Cradle-to-gate"]}
+            options={options.stage.map((o) => ({ label: o, value: o }))}
             value={selection.stage}
             onChange={(e) => handleSelectionChange("stage", e.target.value)}
           />
           <Select
             label="Route"
-            options={["Primary", "Secondary", "Mixed", "EAF", "BOF"]}
+            options={options.route.map((o) => ({ label: o, value: o }))}
             value={selection.route}
             onChange={(e) => handleSelectionChange("route", e.target.value)}
           />
           <Select
             label="Region"
-            options={["EU", "USA", "Asia", "Global"]}
+            options={options.region.map((o) => ({ label: o, value: o }))}
             value={selection.region}
             onChange={(e) => handleSelectionChange("region", e.target.value)}
           />
           <Input
-            label="Net Scrap Content (%)"
+            label="Scrap Content (%)"
             type="number"
-            value={selection.net_scrap_content_pct}
+            value={selection.scrap_pct}
             onChange={(e) =>
-              handleSelectionChange("net_scrap_content_pct", e.target.value)
+              handleSelectionChange("scrap_pct", Number(e.target.value))
+            }
+          />
+          <Input
+            label="Throughput"
+            type="number"
+            value={selection.throughput}
+            onChange={(e) =>
+              handleSelectionChange("throughput", Number(e.target.value))
             }
           />
         </div>
       </Card>
 
-      {/* 🔹 Results Section */}
-      <div className="mt-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">
-          Cradle-to-Gate LCA Results
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card>
-            <div className="flex items-center text-secondary mb-2">
-              <Zap size={24} className="mr-2" />
-              <h3 className="text-lg font-semibold">Energy</h3>
-            </div>
-            <p className="text-3xl font-bold text-gray-800">
-              {results["main"]?.energy || "N/A"}
-            </p>
-            <p className="text-gray-500">MJ / tonne</p>
-          </Card>
-          <Card>
-            <div className="flex items-center text-secondary mb-2">
-              <Leaf size={24} className="mr-2" />
-              <h3 className="text-lg font-semibold">CO₂ Emissions</h3>
-            </div>
-            <p className="text-3xl font-bold text-gray-800">
-              {results["main"]?.co2 || "N/A"}
-            </p>
-            <p className="text-gray-500">kg / tonne</p>
-          </Card>
-          <Card>
-            <div className="flex items-center text-secondary mb-2">
-              <Droplets size={24} className="mr-2" />
-              <h3 className="text-lg font-semibold">Water Usage</h3>
-            </div>
-            <p className="text-3xl font-bold text-gray-800">
-              {results["main"]?.water || "N/A"}
-            </p>
-            <p className="text-gray-500">m³ / tonne</p>
-          </Card>
-          <Card>
-            <div className="flex items-center text-secondary mb-2">
-              <Recycle size={24} className="mr-2" />
-              <h3 className="text-lg font-semibold">Net Scrap %</h3>
-            </div>
-            <p className="text-3xl font-bold text-gray-800">
-              {selection.net_scrap_content_pct}
-            </p>
-            <p className="text-gray-500">Input Value</p>
-          </Card>
-        </div>
+      {/* 🔹 Prediction Results */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card>
+          <div className="flex items-center text-secondary mb-2">
+            <Zap size={24} className="mr-2" />
+            <h3 className="text-lg font-semibold">Energy</h3>
+          </div>
+          <p className="text-3xl font-bold text-gray-800">
+            {results.energy !== null ? results.energy.toFixed(2) : "N/A"}
+          </p>
+          <p className="text-gray-500">MJ / tonne</p>
+        </Card>
+        <Card>
+          <div className="flex items-center text-secondary mb-2">
+            <Leaf size={24} className="mr-2" />
+            <h3 className="text-lg font-semibold">CO₂ Emissions</h3>
+          </div>
+          <p className="text-3xl font-bold text-gray-800">
+            {results.co2 !== null ? results.co2.toFixed(2) : "N/A"}
+          </p>
+          <p className="text-gray-500">kg / tonne</p>
+        </Card>
+        <Card>
+          <div className="flex items-center text-secondary mb-2">
+            <Droplets size={24} className="mr-2" />
+            <h3 className="text-lg font-semibold">Water Usage</h3>
+          </div>
+          <p className="text-3xl font-bold text-gray-800">
+            {results.water !== null ? results.water.toFixed(2) : "N/A"}
+          </p>
+          <p className="text-gray-500">m³ / tonne</p>
+        </Card>
+        <Card>
+          <div className="flex items-center text-secondary mb-2">
+            <Recycle size={24} className="mr-2" />
+            <h3 className="text-lg font-semibold">Scrap %</h3>
+          </div>
+          <p className="text-3xl font-bold text-gray-800">
+            {selection.scrap_pct}
+          </p>
+          <p className="text-gray-500">Input Value</p>
+        </Card>
       </div>
 
-      {/* 🔹 Comparative Charts */}
+      {/* 🔹 Charts */}
       <div className="mt-8">
         <h2 className="text-2xl font-bold text-gray-800 mb-4">
           Comparative Analysis
@@ -182,14 +200,12 @@ const LCADashboardPage = () => {
       {/* 🔹 Info Note */}
       <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
         <div className="flex">
-          <div className="flex-shrink-0">
-            <Info className="h-5 w-5 text-blue-500" />
-          </div>
+          <Info className="h-5 w-5 text-blue-500" />
           <div className="ml-3">
             <p className="text-sm text-blue-700">
-              Results are powered by AI predictions based on ISO 14040/14044
-              standards for a "cradle-to-gate" scope (resource extraction →
-              factory gate).
+              Results are based on ISO 14040/14044 standards for a
+              "cradle-to-gate" scope. This includes processes from resource
+              extraction to the point where the product leaves the factory gate.
             </p>
           </div>
         </div>

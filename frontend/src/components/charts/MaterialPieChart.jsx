@@ -1,29 +1,25 @@
-import React from 'react';
-import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+const COLORS = ["#8884d8", "#82ca9d", "#ffc658"];
 
 const MaterialPieChart = ({ data }) => {
-  const chartData = data.map(item => ({
-      name: item.name,
-      value: item.energy_MJ_per_t,
+  const pieData = data.map((d) => ({
+    name: d.name,
+    value: d.energy ?? 0, // Pie chart shows energy distribution
   }));
 
   return (
     <ResponsiveContainer width="100%" height={300}>
       <PieChart>
         <Pie
-          data={chartData}
+          data={pieData}
           cx="50%"
           cy="50%"
-          labelLine={false}
-          outerRadius={80}
-          fill="#8884d8"
+          outerRadius={100}
           dataKey="value"
-          nameKey="name"
-          label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+          label
         >
-          {chartData.map((entry, index) => (
+          {pieData.map((entry, index) => (
             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
