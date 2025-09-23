@@ -33,7 +33,12 @@ const AboutPage = () => {
             <h2 className="text-2xl font-semibold">The Team</h2>
           </div>
           <p className="text-gray-600">
-            We are a passionate team of developers, data scientists, and sustainability experts dedicated to building tools that can make a real-world impact. This project was developed as part of a hackathon to showcase how technology can be used to address critical environmental challenges.
+           Saurabh Jadhav: ML expert <br />
+           Lakshuki Hatwar: ML expert <br />
+           Siddhi Dhoke: Backend developer <br />
+           Ankur Yadav: Backend developer <br />
+           Ness Dubey: Frontend developer <br />
+           Pranjal Baghel: Frontend developer <br />
           </p>
         </Card>
       </div>
