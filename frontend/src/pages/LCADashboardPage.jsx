@@ -233,12 +233,12 @@ const LCADashboardPage = () => {
               <ImpactBarChart data={allChartData} />
             </Card>
           </div>
-          <div>
+          {/* <div>
             <Card>
               <h3 className="text-lg font-semibold mb-4">Energy Mix (MJ/t)</h3>
               <MaterialPieChart data={allChartData} />
             </Card>
-          </div>
+          </div> */}
         </div>
       </div>
 
