@@ -12,7 +12,7 @@ const Navbar = ({ activePage, setActivePage }) => {
           <div className="flex items-center">
             <a href="#" onClick={() => setActivePage('Home')} className="flex-shrink-0 flex items-center gap-2 text-primary hover:text-secondary transition">
               <Leaf size={28} />
-              <span className="text-xl font-bold">LCA Tool</span>
+              <span className="text-xl font-bold">METALIFE</span>
             </a>
           </div>
           <div className="hidden md:block">

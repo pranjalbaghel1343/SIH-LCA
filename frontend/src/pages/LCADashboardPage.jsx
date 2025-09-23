@@ -88,7 +88,7 @@ const LCADashboardPage = () => {
     { name: selection.material, ...results },
     ...comparisonMaterials.map((mat) => ({
       name: mat,
-      energy: Math.random() * 200,
+      energy: Math.random() * 100,
       co2: Math.random() * 100,
       water: Math.random() * 50,
     })),
@@ -220,14 +220,14 @@ const LCADashboardPage = () => {
               <ImpactBarChart data={allChartData} />
             </Card>
           </div>
-          <div>
+          {/* <div>
             <Card>
               <h3 className="text-lg font-semibold mb-4">
                 Energy Mix (MJ/t)
               </h3>
               <MaterialPieChart data={allChartData} />
             </Card>
-          </div>
+          </div> */}
         </div>
       </div>
 
