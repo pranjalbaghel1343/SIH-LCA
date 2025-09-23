@@ -4,7 +4,12 @@ import Input from "../components/ui/Input";
 import Card from "../components/ui/Card";
 import ImpactBarChart from "../components/charts/ImpactBarChart";
 import MaterialPieChart from "../components/charts/MaterialPieChart";
-import { Info, Zap, Droplets, Recycle, Leaf, Download } from "lucide-react";
+import AnalysisLineChart from "../components/charts/AnalysisLineChart";
+
+import { 
+  Info, Zap, Droplets, Recycle, Leaf, Download, BarChart2 
+} from "lucide-react";
+
 import useOptions from "../hooks/useOptions";
 import axios from "axios";
 
@@ -12,6 +17,7 @@ const API_BASE = "http://127.0.0.1:8000";
 
 const LCADashboardPage = () => {
   const { options, loading } = useOptions();
+
   const [selection, setSelection] = useState({
     material: "", route: "", region: "", stage: "",
     scrap_pct: 50, throughput: 1,
@@ -26,6 +32,11 @@ const LCADashboardPage = () => {
     "Aluminum", "Copper",
   ]);
 
+  // --- Scrap analysis state ---
+  const [analysisData, setAnalysisData] = useState(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  // --- API: Calculate LCA values ---
   useEffect(() => {
     if (selection.material && selection.route && selection.region && selection.stage) {
       axios.post(`${API_BASE}/api/calculate`, selection)
@@ -34,39 +45,61 @@ const LCADashboardPage = () => {
     }
   }, [selection]);
 
+  // --- Load default dropdowns ---
   useEffect(() => {
     if (!loading && options.material?.length > 0) {
       setSelection((prev) => ({
-        ...prev, material: options.material[0], route: options.route[0],
-        region: options.region[0], stage: options.stage[0],
+        ...prev,
+        material: options.material[0],
+        route: options.route[0],
+        region: options.region[0],
+        stage: options.stage[0],
       }));
     }
   }, [options, loading]);
 
+  // --- Handle dropdown/input changes ---
   const handleSelectionChange = (field, value) => {
     setSelection((prev) => ({ ...prev, [field]: value }));
+    if (field !== "scrap_pct" && field !== "throughput") {
+      setAnalysisData(null); // reset scrap analysis when main input changes
+    }
   };
 
+  // --- Download report ---
   const handleDownloadReport = () => {
     axios({
-      url: `${API_BASE}/api/generate-report`, method: 'POST',
-      responseType: 'blob', data: selection,
-    }).then((response) => {
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'LCA_Report.pdf');
-      document.body.appendChild(link);
-      link.click();
-      link.parentNode.removeChild(link);
-    }).catch((err) => console.error("❌ Report generation error:", err));
+      url: `${API_BASE}/api/generate-report`,
+      method: "POST",
+      responseType: "blob",
+      data: selection,
+    })
+      .then((response) => {
+        const url = window.URL.createObjectURL(new Blob([response.data]));
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", "LCA_Report.pdf");
+        document.body.appendChild(link);
+        link.click();
+        link.parentNode.removeChild(link);
+      })
+      .catch((err) => console.error("❌ Report generation error:", err));
   };
 
-  // --- 🔹 1. RENAMED & RESTYLED THE SCORE COMPONENT ---
+  // --- Scrap content analysis ---
+  const handleRunAnalysis = () => {
+    setIsAnalyzing(true);
+    axios.post(`${API_BASE}/api/scrap-analysis`, selection)
+      .then((res) => setAnalysisData(res.data))
+      .catch((err) => console.error("❌ Analysis error:", err))
+      .finally(() => setIsAnalyzing(false));
+  };
+
+  // --- Score display component ---
   const ScoreDisplay = ({ score }) => {
     if (!score || score === "N/A") return null;
-    
-    let colorClass = "text-gray-500"; // Default color
+
+    let colorClass = "text-gray-500";
     switch (score) {
       case "Excellent": colorClass = "text-green-600"; break;
       case "Good": colorClass = "text-blue-600"; break;
@@ -74,15 +107,17 @@ const LCADashboardPage = () => {
       case "High Impact": colorClass = "text-red-600"; break;
       default: break;
     }
-    // Using larger, bolder text instead of a badge
     return <p className={`text-xl font-bold mt-2 ${colorClass}`}>{score}</p>;
   };
 
+  // --- Mock comparison chart data ---
   const allChartData = [
     { name: selection.material, ...results },
     ...comparisonMaterials.map((mat) => ({
       name: mat,
-      energy: Math.random() * 100, co2: Math.random() * 100, water: Math.random() * 50,
+      energy: Math.random() * 100,
+      co2: Math.random() * 100,
+      water: Math.random() * 50,
     })),
   ];
 
@@ -90,14 +125,18 @@ const LCADashboardPage = () => {
 
   return (
     <div className="p-6">
+      {/* --- HEADER --- */}
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-gray-800">LCA Dashboard</h1>
-        <button onClick={handleDownloadReport} className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg flex items-center hover:bg-blue-700 transition-colors">
+        <button 
+          onClick={handleDownloadReport}
+          className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg flex items-center hover:bg-blue-700 transition-colors"
+        >
           <Download size={20} className="mr-2" /> Download Report
         </button>
       </div>
 
-      {/* --- YOUR INPUTS ARE PRESERVED --- */}
+      {/* --- INPUT FORM --- */}
       <Card className="p-4 mb-6">
         <h2 className="text-xl font-semibold mb-4">Select Material and Process</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -110,7 +149,7 @@ const LCADashboardPage = () => {
         </div>
       </Card>
 
-      {/* --- 🔹 2. UPDATED RESULTS CARDS WITH NEW SCORE POSITION & STYLE --- */}
+      {/* --- RESULTS CARDS --- */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <div className="flex items-center text-secondary mb-2">
@@ -149,7 +188,42 @@ const LCADashboardPage = () => {
         </Card>
       </div>
 
-      {/* --- YOUR GRAPHS AND INFO NOTE ARE PRESERVED --- */}
+      {/* --- SCRAP WHAT-IF ANALYSIS --- */}
+      <div className="mt-8">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">What-If: Scrap Content Analysis</h2>
+        <Card className="p-4">
+          <p className="mb-4 text-gray-600">
+            Based on your current selections, this tool simulates the impact of varying scrap content (1% → 100%). Helps find the optimal sustainability balance.
+          </p>
+          <button 
+            onClick={handleRunAnalysis}
+            disabled={isAnalyzing || !selection.material}
+            className="bg-green-600 text-white font-bold py-2 px-4 rounded-lg flex items-center hover:bg-green-700 disabled:bg-gray-400 transition-colors"
+          >
+            <BarChart2 size={20} className="mr-2" />
+            {isAnalyzing ? "Analyzing..." : "Run Scrap Impact Analysis"}
+          </button>
+
+          {analysisData && (
+            <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <Card className="lg:col-span-1 p-2">
+                <h3 className="text-lg font-semibold mb-2 text-center">CO₂ vs. Scrap %</h3>
+                <AnalysisLineChart data={analysisData} yKey="co2" yLabel="CO₂ (kg/t)" color="#d9534f" />
+              </Card>
+              <Card className="lg:col-span-1 p-2">
+                <h3 className="text-lg font-semibold mb-2 text-center">Energy vs. Scrap %</h3>
+                <AnalysisLineChart data={analysisData} yKey="energy" yLabel="Energy (MJ/t)" color="#f0ad4e" />
+              </Card>
+              <Card className="lg:col-span-1 p-2">
+                <h3 className="text-lg font-semibold mb-2 text-center">Water vs. Scrap %</h3>
+                <AnalysisLineChart data={analysisData} yKey="water" yLabel="Water (m³/t)" color="#5bc0de" />
+              </Card>
+            </div>
+          )}
+        </Card>
+      </div>
+
+      {/* --- COMPARATIVE ANALYSIS --- */}
       <div className="mt-8">
         <h2 className="text-2xl font-bold text-gray-800 mb-4">Comparative Analysis</h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -167,12 +241,14 @@ const LCADashboardPage = () => {
           </div>
         </div>
       </div>
+
+      {/* --- INFO NOTE --- */}
       <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
         <div className="flex">
           <Info className="h-5 w-5 text-blue-500" />
           <div className="ml-3">
             <p className="text-sm text-blue-700">
-              Results are based on ISO 14040/14044 standards for a "cradle-to-gate" scope.
+              Results follow ISO 14040/14044 standards for a "cradle-to-gate" scope.
             </p>
           </div>
         </div>

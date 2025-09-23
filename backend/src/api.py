@@ -19,10 +19,8 @@ DATA_FILE_PATH = os.path.join("src", "material.csv")
 try:
     raw_data_df = pd.read_csv(DATA_FILE_PATH)
     thresholds = {}
-    # Ensure columns exist before processing
     for impact in ['CO2_kg_per_t', 'energy_MJ_per_t', 'water_m3_per_t']:
-        if impact in raw_data_df.columns:
-            thresholds[impact] = raw_data_df.groupby('material')[impact].quantile([0.25, 0.5, 0.75]).unstack().to_dict('index')
+        thresholds[impact] = raw_data_df.groupby('material')[impact].quantile([0.25, 0.5, 0.75]).unstack().to_dict('index')
     print(f"✅ Loaded data from '{DATA_FILE_PATH}' and calculated scoring thresholds.")
 except FileNotFoundError:
     print(f"❌ WARNING: '{DATA_FILE_PATH}' not found. Scoring will be unavailable.")
@@ -31,7 +29,7 @@ except FileNotFoundError:
 
 # --- 🔹 2. SCORING HELPER FUNCTION ---
 def get_score(value, material, impact_key):
-    if not thresholds or material not in thresholds.get(impact_key, {}):
+    if not thresholds or material not in thresholds[impact_key]:
         return "N/A"
     
     material_thresholds = thresholds[impact_key][material]
@@ -90,3 +88,44 @@ def get_report(req: CalculateRequest):
     pdf_path = generate_lca_report(user_inputs, predictions, raw_data_df)
     
     return FileResponse(pdf_path, media_type='application/pdf', filename="LCA_Report_Enhanced.pdf")
+
+# backend/src/api.py
+
+# ... (all your existing code: imports, model loading, thresholds, other endpoints) ...
+
+# --- 🔹 NEW: PYDANTIC MODEL FOR ANALYSIS DATA ---
+class ScrapAnalysisDataPoint(BaseModel):
+    scrap_pct: int
+    co2: float
+    energy: float
+    water: float
+
+# --- 🔹 NEW: ENDPOINT FOR SCRAP CONTENT ANALYSIS ---
+@router.post("/api/scrap-analysis", response_model=list[ScrapAnalysisDataPoint])
+def scrap_analysis(req: CalculateRequest):
+    """
+    Runs a simulation from 1-100% scrap content for a given scenario
+    and returns the data needed to plot a graph.
+    """
+    analysis_results = []
+    
+    # Create a mutable copy of the user's request to avoid changing the original
+    base_inputs = req.dict()
+    
+    # Loop from 1 to 100, running a prediction for each step
+    for i in range(1, 101):
+        # Update the scrap percentage for the current iteration
+        base_inputs['scrap_pct'] = i
+        
+        # Run the prediction using your existing mlloader function
+        predictions = predict_all(base_inputs)
+        
+        # Store the results for this data point
+        analysis_results.append({
+            "scrap_pct": i,
+            "co2": predictions['co2'],
+            "energy": predictions['energy'],
+            "water": predictions['water']
+        })
+        
+    return analysis_results
