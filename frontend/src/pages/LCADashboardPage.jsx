@@ -4,7 +4,8 @@ import Input from "../components/ui/Input";
 import Card from "../components/ui/Card";
 import ImpactBarChart from "../components/charts/ImpactBarChart";
 import MaterialPieChart from "../components/charts/MaterialPieChart";
-import { Info, Zap, Droplets, Recycle, Leaf } from "lucide-react";
+// 🔹 ADD 'Download' TO THE IMPORT
+import { Info, Zap, Droplets, Recycle, Leaf, Download } from "lucide-react";
 import useOptions from "../hooks/useOptions"; // import the hook
 import axios from "axios";
 
@@ -47,10 +48,10 @@ const LCADashboardPage = () => {
     if (!loading && options.material?.length > 0) {
       setSelection((prev) => ({
         ...prev,
-        material: options.material[0],  // Set default to first option
-        route: options.route[0],         // Set default to first option
-        region: options.region[0],       // Set default to first option
-        stage: options.stage[0],         // Set default to first option
+        material: options.material[0],
+        route: options.route[0],
+        region: options.region[0],
+        stage: options.stage[0],
       }));
     }
   }, [options, loading]);
@@ -59,27 +60,59 @@ const LCADashboardPage = () => {
     setSelection((prev) => ({ ...prev, [field]: value }));
   };
 
-  // Prepare chart data with default values if loading
+  // -----------------------------------------------------
+  // 🔹 NEW FUNCTION TO HANDLE REPORT DOWNLOAD
+  // -----------------------------------------------------
+  const handleDownloadReport = () => {
+    axios({
+      url: `${API_BASE}/api/generate-report`, // New endpoint
+      method: 'POST',
+      responseType: 'blob', // This is crucial for handling file downloads
+      data: selection, // Send the current user selections
+    })
+    .then((response) => {
+      // Create a temporary URL for the file blob
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'LCA_Report.pdf'); // Set the download file name
+      document.body.appendChild(link);
+      link.click(); // Trigger the browser's download prompt
+      link.parentNode.removeChild(link); // Clean up the temporary link
+    })
+    .catch((err) => console.error("❌ Report generation error:", err));
+  };
+
+
   const allChartData = [
     { name: selection.material, ...results },
     ...comparisonMaterials.map((mat) => ({
       name: mat,
-      energy: Math.random() * 200, // Placeholder, update with real data later
+      energy: Math.random() * 200,
       co2: Math.random() * 100,
       water: Math.random() * 50,
     })),
   ];
 
-  // If still loading, show a loader or message
   if (loading) {
     return <div>Loading options...</div>;
   }
 
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">LCA Dashboard</h1>
+      {/* 🔹 MODIFIED HEADER TO INCLUDE DOWNLOAD BUTTON */}
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold text-gray-800">LCA Dashboard</h1>
+        <button
+          onClick={handleDownloadReport}
+          className="bg-blue-600 text-white font-bold py-2 px-4 rounded-lg flex items-center hover:bg-blue-700 transition-colors"
+        >
+          <Download size={20} className="mr-2" />
+          Download Report
+        </button>
+      </div>
 
-      {/* 🔹 Selection Panel */}
+      {/* 🔹 Selection Panel (No Changes) */}
       <Card className="p-4 mb-6">
         <h2 className="text-xl font-semibold mb-4">
           Select Material and Process
@@ -127,7 +160,8 @@ const LCADashboardPage = () => {
           />
         </div>
       </Card>
-
+      
+      {/* (Rest of your JSX code remains unchanged) */}
       {/* 🔹 Prediction Results */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>

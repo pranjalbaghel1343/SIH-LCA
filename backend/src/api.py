@@ -1,8 +1,13 @@
+# backend/api.py
+
 from fastapi import APIRouter
 from pydantic import BaseModel
 import joblib
 import os
+from fastapi.responses import FileResponse # Import FileResponse
 
+# Import the new report generator function
+from .report_generator import generate_lca_report
 from .mlloader import predict_all
 
 router = APIRouter()
@@ -30,7 +35,7 @@ def calculate(req: CalculateRequest):
     return predict_all(req.dict())
 
 # ---------------------------
-# 🔹 New Options route
+# Existing Options route
 # ---------------------------
 @router.get("/api/options")
 def get_options():
@@ -45,3 +50,23 @@ def get_options():
         return categories
     except Exception as e:
         return {"error": str(e)}
+
+
+# ---------------------------------------------
+# 🔹 New Endpoint for PDF Report Generation
+# ---------------------------------------------
+@router.post("/api/generate-report")
+def get_report(req: CalculateRequest):
+    """
+    This endpoint takes user selections, runs a fresh prediction,
+    generates a PDF report, and returns it as a file.
+    """
+    # 1. Run a fresh prediction using your existing logic
+    predictions = predict_all(req.dict())
+    
+    # 2. Call the report generator function
+    user_inputs = req.dict()
+    pdf_path = generate_lca_report(user_inputs, predictions)
+    
+    # 3. Return the generated file to the user for download
+    return FileResponse(pdf_path, media_type='application/pdf', filename="LCA_Report.pdf")
