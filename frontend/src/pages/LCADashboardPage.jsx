@@ -229,7 +229,7 @@ const LCADashboardPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
             <Card>
-              <h3 className="text-lg font-semibold mb-4">Impact Comparison (CO₂ kg/t)</h3>
+              <h3 className="text-lg font-semibold mb-4">Impact Comparison (CO₂ kg/t) , water (m³ / tonne) and  energy (MJ / tonne)</h3>
               <ImpactBarChart data={allChartData} />
             </Card>
           </div>

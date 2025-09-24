@@ -1,45 +1,138 @@
 import React from 'react';
 import Card from '../components/ui/Card';
-import { Users, Target, Database } from 'lucide-react';
+import { Users, Target, Database, HelpCircle, BarChart2, FileDown, Zap, Leaf, Droplets } from 'lucide-react';
 
 const AboutPage = () => {
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">About the LCA Tool</h1>
-      
+    <div className="max-w-5xl mx-auto p-4 md:p-6">
+      <h1 className="text-4xl font-bold text-gray-800 mb-4 text-center">About Life-Time</h1>
+      <p className="text-lg text-gray-600 text-center mb-8">
+        An AI-Powered Decision Engine for Sustainable Metallurgy
+      </p>
+
+      {/* Mission */}
       <Card>
         <div className="flex items-center mb-4">
           <Target size={28} className="text-primary mr-3" />
           <h2 className="text-2xl font-semibold">Our Mission</h2>
         </div>
         <p className="text-gray-600">
-          Our mission is to empower businesses, policymakers, and researchers to make data-driven decisions that promote environmental sustainability. We believe that by providing accessible and transparent Life Cycle Assessment (LCA) data, we can collectively work towards a greener future. This tool is designed to simplify the complex process of evaluating the environmental impacts of materials and products.
+          To empower the Indian metals and mining sector with an accessible, intelligent, and actionable tool 
+          that embeds sustainability into core business decisions. We are transforming complex environmental 
+          data into a competitive advantage, enabling a seamless transition towards a circular and profitable future.
         </p>
       </Card>
 
+      {/* What is LCA & Methodology */}
       <div className="grid md:grid-cols-2 gap-8 mt-8">
         <Card>
           <div className="flex items-center mb-4">
-            <Database size={28} className="text-primary mr-3" />
-            <h2 className="text-2xl font-semibold">Data & Methodology</h2>
+            <HelpCircle size={28} className="text-primary mr-3" />
+            <h2 className="text-2xl font-semibold">What is Life Cycle Assessment (LCA)?</h2>
           </div>
           <p className="text-gray-600">
-            The data in this tool is aggregated from various public and private sources, focusing on cradle-to-gate analysis as per ISO 14040/14044 standards. Where data is missing, we employ machine learning regression models to provide accurate estimations, ensuring a complete and reliable dataset for your analysis.
+            Life Cycle Assessment (LCA) is a standardized methodology for evaluating the environmental impacts 
+            associated with all the stages of a product's life, from raw material extraction through to processing, 
+            manufacturing, distribution, and use. While incredibly powerful, traditional LCA is often a slow, 
+            expensive, and manual process reserved for specialists.
           </p>
         </Card>
+        <Card>
+          <div className="flex items-center mb-4">
+            <Database size={28} className="text-primary mr-3" />
+            <h2 className="text-2xl font-semibold">Our Solution: The "Life-Time" Platform</h2>
+          </div>
+          <p className="text-gray-600">
+            "Life-Time" is an AI-powered decision engine that democratizes LCA, making it instant, intuitive, 
+            and predictive. We've built a platform that allows engineers, managers, and policymakers to not only 
+            assess their environmental footprint but also to simulate and optimize it in real-time.
+          </p>
+        </Card>
+      </div>
+
+      {/* Features */}
+      <div className="mt-8">
+        <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Platform Features</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Card>
+            <Zap size={24} className="text-yellow-500 mb-2" />
+            <h3 className="font-semibold text-lg">Instant Impact Prediction</h3>
+            <p className="text-gray-600 text-sm">
+              Select your material, production route, and region to get immediate predictions for CO₂ Emissions (GWP), 
+              Energy Consumption, and Water Usage, powered by our custom-trained ML models.
+            </p>
+          </Card>
+          <Card>
+            <Leaf size={24} className="text-green-500 mb-2" />
+            <h3 className="font-semibold text-lg">Data-Driven Scoring System</h3>
+            <p className="text-gray-600 text-sm">
+              Our platform automatically rates your scenario as Excellent, Good, Moderate, or High Impact by 
+              benchmarking against a comprehensive industry dataset.
+            </p>
+          </Card>
+          <Card>
+            <BarChart2 size={24} className="text-blue-500 mb-2" />
+            <h3 className="font-semibold text-lg">"What-If" Analysis</h3>
+            <p className="text-gray-600 text-sm">
+              Run a full simulation to see how environmental impact changes as you vary recycled scrap content from 
+              1% to 100%, visually identifying the optimal percentage.
+            </p>
+          </Card>
+          <Card>
+            <FileDown size={24} className="text-red-500 mb-2" />
+            <h3 className="font-semibold text-lg">Professional PDF Reporting</h3>
+            <p className="text-gray-600 text-sm">
+              Generate a comprehensive, multi-page PDF report with all predictions, performance scores, 
+              and "What-If" analysis graphs for easy stakeholder sharing.
+            </p>
+          </Card>
+          <Card>
+            <Droplets size={24} className="text-indigo-500 mb-2" />
+            <h3 className="font-semibold text-lg">Circularity Index (CI)</h3>
+            <p className="text-gray-600 text-sm">
+              A powerful score that blends material circularity (scrap content %) with environmental performance 
+              (CO₂ and energy reductions vs baseline).
+            </p>
+          </Card>
+          <Card>
+            <Target size={24} className="text-purple-500 mb-2" />
+            <h3 className="font-semibold text-lg">Life Cycle Performance Index (LCPI)</h3>
+            <p className="text-gray-600 text-sm">
+              A unified "sustainability grade" that combines all key impacts into one score, 
+              enabling high-level comparison and goal setting.
+            </p>
+          </Card>
+        </div>
+      </div>
+
+      {/* How to Use */}
+      <div className="mt-8">
+        <Card>
+          <h2 className="text-2xl font-semibold mb-3">How to Use the Tool</h2>
+          <ul className="list-disc list-inside text-gray-600 space-y-2">
+            <li><strong>Select Your Scenario:</strong> Choose material, production route, and region.</li>
+            <li><strong>View Instant Predictions:</strong> Results update immediately with impact scores.</li>
+            <li><strong>Run "What-If" Analysis:</strong> Visualize the effect of increasing recycled content.</li>
+            <li><strong>Download Your Report:</strong> Export a full professional PDF with one click.</li>
+          </ul>
+        </Card>
+      </div>
+
+      {/* Team */}
+      <div className="mt-8">
         <Card>
           <div className="flex items-center mb-4">
             <Users size={28} className="text-primary mr-3" />
             <h2 className="text-2xl font-semibold">The Team</h2>
           </div>
-          <p className="text-gray-600">
-           Saurabh Jadhav: ML expert <br />
-           Lakshuki Hatwar: ML expert <br />
-           Siddhi Dhoke: Backend developer <br />
-           Ankur Yadav: Backend developer <br />
-           Ness Dubey: Frontend developer <br />
-           Pranjal Baghel: Frontend developer <br />
-          </p>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-gray-600">
+            <div><strong>Saurabh Jadhav:</strong> ML Integrator (team leader)</div>
+            <div><strong>Lakshuki Hatwar:</strong> ML Integrator</div>
+            <div><strong>Siddhi Dhoke:</strong> Backend Developer</div>
+            <div><strong>Ankur Yadav:</strong> Backend Developer</div>
+            <div><strong>Ness Dubey:</strong> Frontend Developer</div>
+            <div><strong>Pranjal Baghel:</strong> Frontend Developer</div>
+          </div>
         </Card>
       </div>
     </div>
