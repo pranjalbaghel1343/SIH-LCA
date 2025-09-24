@@ -157,6 +157,54 @@ const AboutPage = () => {
           </ul>
         </Card>
       </div>
+            {/* Performance Scoring System */}
+      <div className="mt-8">
+        <Card>
+          <div className="flex items-center mb-4">
+            <BarChart2 size={28} className="text-primary mr-3" />
+            <h2 className="text-2xl font-semibold">Performance Scoring System</h2>
+          </div>
+          <p className="text-gray-600 mb-4">
+            To make our predictions actionable, we classify every scenario into percentile-based categories. 
+            This provides instant context on where your process stands compared to the wider industry dataset.
+          </p>
+
+          <div className="overflow-x-auto">
+            <table className="min-w-full border border-gray-200 text-sm">
+              <thead className="bg-gray-100">
+                <tr>
+                  <th className="px-4 py-2 text-left border-b">Range</th>
+                  <th className="px-4 py-2 text-left border-b">Score Label</th>
+                  <th className="px-4 py-2 text-left border-b">Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="px-4 py-2">0–25th percentile</td>
+                  <td className="px-4 py-2 font-semibold text-green-600">Excellent</td>
+                  <td className="px-4 py-2">Best-in-class, highly sustainable</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="px-4 py-2">25–50th percentile</td>
+                  <td className="px-4 py-2 font-semibold text-blue-600">Good</td>
+                  <td className="px-4 py-2">Better than average</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="px-4 py-2">50–75th percentile</td>
+                  <td className="px-4 py-2 font-semibold text-yellow-600">Moderate</td>
+                  <td className="px-4 py-2">Needs improvement</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2">75–100th percentile</td>
+                  <td className="px-4 py-2 font-semibold text-red-600">High Impact</td>
+                  <td className="px-4 py-2">Worst performers</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      </div>
+
 
       {/* Team */}
       <div className="mt-8">
