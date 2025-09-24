@@ -1,6 +1,6 @@
 import React from 'react';
 import Card from '../components/ui/Card';
-import { Users, Target, Database, HelpCircle, BarChart2, FileDown, Zap, Leaf, Droplets } from 'lucide-react';
+import { Users, Target, Database, HelpCircle, BarChart2, FileDown, Zap, Leaf, Droplets, BookOpen, FlaskConical } from 'lucide-react';
 
 const AboutPage = () => {
   return (
@@ -47,6 +47,46 @@ const AboutPage = () => {
             and predictive. We've built a platform that allows engineers, managers, and policymakers to not only 
             assess their environmental footprint but also to simulate and optimize it in real-time.
           </p>
+        </Card>
+      </div>
+
+      {/* Why Our Report is a Game-Changer */}
+      <div className="mt-8">
+        <Card>
+          <div className="flex items-center mb-4">
+            <BookOpen size={28} className="text-primary mr-3" />
+            <h2 className="text-2xl font-semibold">Why Our LCA Report is a Game-Changer </h2>
+          </div>
+          <p className="text-gray-600 mb-3">
+            Most reports are static, single-page documents. Our "Life-Time" report is a dynamic, multi-page 
+            analytical brief that provides not just data, but actionable intelligence.
+          </p>
+          <ul className="list-disc list-inside text-gray-600 space-y-2">
+            <li><strong>Comprehensive:</strong> Goes beyond basic predictions to include performance scores, advanced circularity metrics, and a full "What-If" analysis.</li>
+            <li><strong>Actionable:</strong> AI-generated recommendations and visual analysis guide users toward real solutions.</li>
+            <li><strong>Professional:</strong> A clean, multi-page layout designed to be shared directly with management and stakeholders.</li>
+          </ul>
+        </Card>
+      </div>
+
+      {/* Methodology */}
+      <div className="mt-8">
+        <Card>
+          <div className="flex items-center mb-4">
+            <FlaskConical size={28} className="text-primary mr-3" />
+            <h2 className="text-2xl font-semibold">Methodology: How We Calculate Our Values </h2>
+          </div>
+          <p className="text-gray-600 mb-3">
+            Our platform is built on a foundation of data science and established environmental standards. 
+            Here’s how each value in the report is calculated:
+          </p>
+          <ol className="list-decimal list-inside text-gray-600 space-y-3">
+            <li><strong>AI-Powered Impact Predictions (GWP, Energy, Water):</strong> Powered by custom-trained XGBoost models (.pkl files) using material.csv data aggregated from ISO 14040/14044 compliant sources.</li>
+            <li><strong>Performance Scoring:</strong> Benchmarks your prediction against industry percentiles, classifying results as Excellent, Good, Moderate, or High Impact.</li>
+            <li><strong>Circularity Index (CI):</strong> A weighted score (40% scrap content, 30% CO₂ reduction, 30% energy reduction).</li>
+            <li><strong>Life Cycle Performance Index (LCPI):</strong> Normalizes CO₂, Energy, Water, and CI into a single 0-100 score.</li>
+            <li><strong>"What-If" Analysis Graphs:</strong> Runs 100 simulations across scrap % (1–100%) to plot smooth impact curves.</li>
+          </ol>
         </Card>
       </div>
 
